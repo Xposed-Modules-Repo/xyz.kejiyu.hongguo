@@ -2,168 +2,183 @@
 
 # 红果综合模块
 
-基于 libxposed API 102 开发的 Android Xposed/LSPosed 模块，旨在提升红果短剧类应用的使用体验与界面沉浸感。
+**让观看更专注，让界面更简洁。**
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-KEJIYUNB%2Fhongguo-blue?logo=github)](https://github.com/KEJIYUNB/hongguo/)
-[![Download Release](https://img.shields.io/badge/Download-Release-brightgreen?logo=github)](https://github.com/KEJIYUNB/hongguo/releases/latest)
-[![Telegram](https://img.shields.io/badge/Telegram-Kmodify-blue?logo=telegram)](https://t.me/Kmodify)
+基于 **libxposed API 102** 开发的 Android Xposed / LSPosed 模块，  
+为红果短剧客户端提供界面精简、播放优化和个性化设置。
 
-👉 **[点击跳转 Release 最新版本下载](https://github.com/KEJIYUNB/hongguo/releases/latest)** 👈
-💬 **[点击加入 Telegram 交流频道](https://t.me/Kmodify)**
+[![GitHub](https://img.shields.io/badge/GitHub-KEJIYUNB%2Fhongguo-181717?style=flat-square&logo=github)](https://github.com/KEJIYUNB/hongguo)
+[![Release](https://img.shields.io/badge/Download-Release-2ea44f?style=flat-square&logo=github)](https://github.com/KEJIYUNB/hongguo/releases)
+[![Telegram](https://img.shields.io/badge/Telegram-Kmodify-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Kmodify)
+[![Android](https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#环境要求)
+[![libxposed](https://img.shields.io/badge/libxposed-API%20102-blue?style=flat-square)](#环境要求)
+
+**[查看发布版本](https://github.com/KEJIYUNB/hongguo/releases)** ·
+**[加入 Telegram 频道](https://t.me/Kmodify)**
 
 </div>
 
 ---
 
-## 1. 项目简介
+## 项目简介
 
-本项目（<span dir="ltr"><code>xyz.kejiyu.hongguo</code></span>）是一个针对红果短剧客户端的界面精简与体验增强模块。支持通过模块内置设置面板自由自定义多种沉浸式观影体验、手势拦截、自动最高画质及体验优化功能。
+**红果综合模块**是一款面向红果短剧客户端的 Xposed / LSPosed 模块。
 
-模块当前版本：`1.0.5`（versionCode `20261128`）。所有功能开关首次安装后默认关闭，需在模块菜单或红果原生设置页的模块入口手动开启。
+模块提供设置面板，可按需调整视频页面、互动控件、播放行为及部分客户端界面。同时使用 DexKit 辅助查询部分目标，并缓存解析结果。
 
----
-
-## 2. 当前适配版本
-
-* **红果免费短剧（国内版 `com.phoenix.read`）**
-  * `v7.4.7.67`（versionCode `74767`）
-* **红果短剧（海外版 `com.phoenix.read.oversea.gp`）**
-  * `v7.4.3.32`（versionCode `74332`）
-
-宿主版本与上表不一致时，Hook 目标可能失效，不保证功能正常。
-
----
-
-## 3. 环境
-
-- JDK 17
-- Android SDK 36（compileSdk 36 / minSdk 29 / targetSdk 34）
-- Gradle Wrapper 9.0
-- Android Gradle Plugin 8.13.0
-- Kotlin 2.1.0
-- libxposed API 102（`compileOnly`，不会打进 APK）
-- DexKit 2.2.0
-
----
-
-## 4. 功能特性
-
-| 功能分类 | 功能说明 |
+| 项目 | 当前源码配置 |
 | :--- | :--- |
-| **界面精简** | 隐藏系统状态栏（视频页沉浸显示） |
-| | 隐藏系统手势导航提示条（底部小白条） |
-| | 隐藏视频播放进度条 |
-| | 隐藏选集相关控件 |
-| | 隐藏评论、点赞、收藏、分享、作品介绍、头像与关注、相关作品 |
-| | 隐藏首页频道、首页搜索栏、左上角菜单入口、右上角搜索入口 |
-| | 隐藏画质切换提示（切换中与切换完成两段提示） |
-| | 暂停播放时临时恢复全部被隐藏控件 |
-| | 独立控制单项控件的透明度 |
-| **播放与手势** | 播放时自动选择当前视频支持的最高画质 |
-| | 记忆并自定义默认播放倍速（0.75x / 1.0x / 1.25x / 1.5x / 1.75x / 2.0x / 3.0x） |
-| | 双击屏幕动作替换为直接打开评论区（屏蔽默认点赞） |
-| | 禁用下拉手势并折叠下拉刷新提示区域 |
-| | 长按手势优先：长按边缘加速沿用红果原生手势，松手后恢复默认倍速 |
-| **内容与账号** | 解锁 VIP 状态与权益 |
-| | 显示 VIP 图标 |
-| | 拦截已适配的广告层、金宝箱与悬浮挂件 |
-| **实验性功能** | OLED 屏幕亮度拦截（防烧屏） |
-| | 系统通知栏快捷控制菜单（总开关、配置面板、重启应用） |
-| | 自定义下载数量限制 |
-| | 自动注入红果原生设置页模块快捷入口（含 footer 兜底） |
+| 模块包名 | `xyz.kejiyu.hongguo` |
+| 模块版本 | `1.0.6` |
+| Version Code | `20261130` |
+| 最低 Android 版本 | Android 10（API 29） |
+| Xposed 接口 | libxposed API 102 |
+
+> 以上版本信息来自当前源码。实际安装的 APK 或 GitHub Release 版本，请以对应安装包或发布页面为准。
+
+首次安装且没有旧配置时，模块总开关和功能开关默认关闭，请在设置面板中按需开启。升级已有安装时，模块可能保留或迁移旧设置，请以实际设置状态为准。
 
 ---
 
-## 5. 项目结构
+## 当前适配版本
 
-```text
-.
-├── app/
-│   ├── build.gradle                   # App 模块构建脚本
-│   ├── proguard-rules.pro             # R8 混淆规则
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── kotlin/xyz/kejiyu/hongguo/
-│       │   ├── MainActivity.kt         # 模块主界面 Activity
-│       │   ├── MainHook.kt             # Xposed Hook 入口类
-│       │   ├── LogUtil.kt              # 日志记录与统计辅助类
-│       │   ├── UpdateChecker.kt        # 模块与宿主更新检测
-│       │   ├── DexRestartActivity.kt   # 扫描完成后的独立进程重启入口
-│       │   ├── TributeActivity.kt      # 开源同行者致谢页
-│       │   ├── ModernDialog.kt         # 通用确认对话框
-│       │   ├── SmoothDialog.kt         # 选择器与输入框组件
-│       │   └── hooks/
-│       │       ├── Hooks.kt                    # 核心 Hook 业务逻辑与设置面板 UI
-│       │       ├── DexTargets.kt               # 目标类名/方法名适配表
-│       │       ├── DexBootstrap.kt             # 启动期适配信息加载
-│       │       ├── DexAutoResolver.kt          # 混淆目标自动解析
-│       │       ├── DexStructuralResolver.kt    # 结构特征兜底解析
-│       │       ├── DexCacheStore.kt            # 解析结果缓存
-│       │       ├── DexNative.kt                # 原生调用桥
-│       │       ├── DexRestart.kt               # 宿主重启调度
-│       │       ├── DexScanDialog.kt            # 适配扫描进度对话框
-│       │       ├── DexScanProgress.kt          # 扫描进度状态
-│       │       ├── ControlOpacity.kt           # 控件透明度控制
-│       │       ├── FullscreenStatusPolicy.kt   # 全屏与状态栏策略
-│       │       ├── NativeStatusBarState.kt     # 原生状态栏状态读取
-│       │       ├── NavigationBarLayout.kt      # 系统导航栏布局处理
-│       │       └── SettingsRowDiscovery.kt     # 原生设置页入口定位
-│       ├── res/                        # 布局、颜色、图标等资源
-│       └── resources/META-INF/xposed/
-│           ├── java_init.list          # Xposed 入口声明
-│           ├── module.prop             # libxposed 模块属性
-│           └── scope.list              # 默认作用域
-├── .github/workflows/build.yml         # GitHub Actions 构建工作流
-├── build-local.sh                      # 本地一键构建脚本
-├── gradle/
-│   ├── libs.versions.toml              # Gradle 依赖版本管理
-│   └── wrapper/                        # Gradle Wrapper 运行时文件
-├── build.gradle                        # 项目根构建配置
-├── gradle.properties                   # Gradle 全局属性配置
-├── keystore.properties.example         # 签名配置模板
-└── settings.gradle                     # 项目 Module 引入配置
-```
+| 客户端 | 包名 | 源码中配置的适配版本 | Version Code |
+| :--- | :--- | :--- | :--- |
+| 红果免费短剧（国内版） | `com.phoenix.read` | `7.4.7.67` | `74767` |
+| 红果短剧（海外版） | `com.phoenix.read.oversea.gp` | `7.4.3.32` | `74332` |
 
-说明：Xposed 元数据现在统一放在 `src/main/resources/META-INF/xposed/`，不再使用旧的 `src/main/assets/` 方式。`TargetNames` 定义在 `hooks/Hooks.kt` 内。
-
----
-
-## 6. 构建与安装
-
-### 构建
-
-需要 JDK 17 与 Android SDK 36，Gradle Wrapper 已内置：
-
-```bash
-chmod +x gradlew
-./gradlew assembleDebug
-```
-
-或直接运行仓库根目录的 `./build-local.sh`。产物位于 `app/build/outputs/apk/debug/app-debug.apk`。
-
-需要正式签名时，先复制模板并填写自己的签名信息（该文件已被 `.gitignore` 排除，请勿提交）：
-
-```bash
-cp keystore.properties.example keystore.properties
-./gradlew assembleRelease
-```
-
-### 持续集成
-
-推送到 `main` / `master`、发起 Pull Request 或手动触发时，GitHub Actions 会构建 debug APK，校验 `META-INF/xposed/` 元数据是否完整打包、`libxposed` API 是否被误打包，并把 APK 上传为构建产物。
-
-### 安装
-
-1. 安装 APK
-2. 在 LSPosed 中启用模块
-3. 勾选作用域：`com.phoenix.read` 或 `com.phoenix.read.oversea.gp`
-4. 强停红果后重新打开
-5. 在模块菜单或红果原生设置页的模块入口里按需开启功能
-
----
-
-## 7. 免责声明
-
-> **⚠️ 注意与声明**
+> **兼容性说明**
 >
-> 本项目**仅供学习以及技术交流**，开发者不对此模块造成的任何后果承担责任。
+> - 客户端更新后，类名、方法、布局或业务逻辑可能发生变化，部分功能可能失效。
+> - 自动查询可以辅助定位部分目标，但不保证适配任意客户端版本。
+> - 国内版与海外版的界面结构不同，各项功能的实际效果可能存在差异。
+> - 源码中配置了适配版本，不代表所有功能均已在对应设备上完成真机验证。
+
+---
+
+## 功能特性
+
+### 界面精简
+
+- 隐藏视频页面状态栏。
+- 隐藏顶部、底部基础控件及部分作品信息。
+- 分别隐藏头像与关注、点赞、评论、收藏、分享及相关作品入口。
+- 隐藏首页频道、左侧菜单和搜索入口。
+- 隐藏作品标题、标签、简介等介绍内容。
+- 独立控制弹幕按钮及“全屏观看”入口。
+- 隐藏选集相关控件和视频进度条。
+- 隐藏系统手势导航提示条。
+- 暂停视频时临时恢复被隐藏的控件。
+- 对支持的界面控件设置透明度。
+
+### 播放与手势
+
+- 自动选择当前视频支持的最高画质。
+- 隐藏画质切换提示。
+- 设置默认播放倍速，并提供手动倍速优先相关设置。
+- 将双击操作调整为打开评论区。
+- 禁用下拉刷新，或拦截屏幕顶部区域的下滑手势。
+- 支持横屏自动全屏。
+
+### 内容与账号
+
+- 拦截已适配的广告层、金宝箱和悬浮挂件。
+- 提供已适配的 VIP 状态相关 Hook。
+- 控制 VIP 图标相关显示逻辑。
+
+> VIP 状态相关功能依赖客户端实现和实际环境，不保证能够改变服务端权益或在所有版本中生效。
+
+### 其他功能
+
+- OLED 亮度相关处理。
+- 通知栏快捷控制。
+- 自定义下载数量限制。
+- 在红果原生设置页中添加模块入口。
+- 对部分混淆目标进行自动查询、校验和缓存。
+
+> 部分功能属于实验性功能，可能受到客户端版本、设备系统或运行环境影响。
+
+---
+
+## 环境要求
+
+- Android 10 或更高版本。
+- 支持 **libxposed API 102** 的 Xposed / LSPosed 环境。
+- 已安装国内版或海外版红果客户端。
+- 已在框架管理器中启用模块，并勾选对应作用域。
+
+---
+
+## 安装与使用
+
+1. 前往 [Releases](https://github.com/KEJIYUNB/hongguo/releases)，查看并下载可安装的发布版本。
+2. 安装 APK。
+3. 在支持 libxposed API 102 的 Xposed / LSPosed 管理器中启用模块。
+4. 根据使用的客户端勾选对应作用域：
+   - 国内版：`com.phoenix.read`
+   - 海外版：`com.phoenix.read.oversea.gp`
+5. 强行停止红果客户端，然后重新打开。
+6. 打开模块设置面板，或从红果原生设置页的模块入口进入。
+7. 开启模块总开关，再按需开启其他功能。
+
+> 发布页面是否存在可下载的 APK，以页面实际内容为准。未签名 APK 需要签名后才能安装。
+
+---
+
+## 横屏自动全屏
+
+使用前请确认：
+
+1. 手机系统已开启**自动旋转**。
+2. 模块总开关和**横屏自动全屏**功能均已开启。
+3. 当前客户端版本与源码中对应的目标版本匹配。
+4. 自动查询已找到所需入口。
+5. 当前视频和页面支持客户端原生横屏。
+
+功能启用后，横放设备时，模块会在符合条件的情况下尝试进入客户端原生横屏页面；竖起设备时，会尝试退出由该功能自动进入的横屏页面。模块不会为了填满屏幕而强制拉伸竖版视频。
+
+系统锁定旋转、应用处于后台或设备处于分屏／小窗等状态时，可能不会触发自动切换。具体效果仍需在实际设备上验证。
+
+---
+
+## 常见问题
+
+### 模块启用后没有效果？
+
+请检查框架是否支持 libxposed API 102、模块是否启用、客户端作用域是否正确，以及模块总开关和对应功能开关是否开启。完成设置后，强行停止客户端并重新打开。
+
+### 为什么部分功能没有生效？
+
+客户端版本变化、页面结构差异或目标查询失败，都可能导致个别功能失效。请先检查客户端版本和模块日志。
+
+### 为什么找不到红果原生设置页的模块入口？
+
+原生设置页结构可能随客户端版本变化。请确认模块已启用、作用域正确，并尝试从模块自身界面进入设置。
+
+### 为什么横屏自动全屏没有触发？
+
+请检查系统自动旋转、模块总开关、功能开关、客户端版本，以及当前视频是否支持原生横屏。所需目标未找到或设备处于不适用的窗口状态时，也可能不会触发。
+
+### 为什么 APK 无法安装？
+
+未签名 APK 需要先签名。如果设备上已安装使用其他密钥签名的同包名版本，也可能无法直接覆盖安装。
+
+---
+
+## 免责声明
+
+> 本项目仅供学习与技术交流使用。
+>
+> 使用模块可能受到客户端更新、设备环境或相关服务规则影响。请自行了解并遵守适用的法律法规及服务条款，使用前注意备份重要数据，并自行承担使用风险。
+
+---
+
+<div align="center">
+
+**感谢使用。**
+
+[GitHub](https://github.com/KEJIYUNB/hongguo) ·
+[Releases](https://github.com/KEJIYUNB/hongguo/releases) ·
+[Telegram](https://t.me/Kmodify)
+
+</div>
